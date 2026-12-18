@@ -1,11 +1,12 @@
 import { THEMES, useTheme } from '../../app/themes'
 import { Sheet } from '../../ui/Sheet'
+import { LinkedCalendarSettings } from '../linked-calendar/LinkedCalendarSettings'
 
-/** Lets you switch between the app's looks. */
-export function ThemeSheet({ onClose }: { onClose: () => void }) {
+/** App settings: the look, and the linked iPhone calendar. */
+export function SettingsSheet({ onClose }: { onClose: () => void }) {
   const { theme, setTheme } = useTheme()
   return (
-    <Sheet onClose={onClose} label="Theme">
+    <Sheet onClose={onClose} label="Settings">
       <h3 className="sheet-title">Theme</h3>
       <div className="themes" role="radiogroup" aria-label="Theme">
         {THEMES.map((t) => (
@@ -25,6 +26,7 @@ export function ThemeSheet({ onClose }: { onClose: () => void }) {
           </button>
         ))}
       </div>
+      <LinkedCalendarSettings />
     </Sheet>
   )
 }

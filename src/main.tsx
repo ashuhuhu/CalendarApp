@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { registerSW } from 'virtual:pwa-register'
 import { App } from './app/App'
 import { applySavedTheme } from './app/themes'
+import { startLinkedCalendarSync } from './features/linked-calendar/linkedCalendar'
 import { requestPersistentStorage } from './lib/persistence'
 import './styles/theme.css'
 import './styles/base.css'
@@ -14,6 +15,7 @@ import './styles/todo.css'
 applySavedTheme()
 registerSW({ immediate: true })
 requestPersistentStorage()
+startLinkedCalendarSync()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

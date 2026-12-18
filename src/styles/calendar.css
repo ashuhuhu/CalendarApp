@@ -119,6 +119,11 @@
   color: var(--note-color);
 }
 
+.line.event {
+  color: var(--ink);
+  opacity: 0.75;
+}
+
 .line.plan {
   color: var(--plan);
 }

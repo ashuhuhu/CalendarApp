@@ -25,6 +25,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          # Set under Settings → Secrets and variables → Actions → Variables once the calendar proxy is deployed.
+          VITE_CALENDAR_PROXY_URL: ${{ vars.CALENDAR_PROXY_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

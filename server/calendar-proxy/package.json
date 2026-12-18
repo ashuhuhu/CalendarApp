@@ -1,0 +1,14 @@
+{
+  "name": "calendar-proxy",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "ical.js": "2.2.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

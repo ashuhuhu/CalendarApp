@@ -4,7 +4,7 @@ import { monthRange, toMonthKey } from '../../lib/dates'
 import { Tabs } from '../../ui/Tabs'
 import { DrawToolbar } from '../drawing/DrawToolbar'
 import { useDrawing } from '../drawing/drawingStore'
-import { ThemeSheet } from '../settings/ThemeSheet'
+import { SettingsSheet } from '../settings/SettingsSheet'
 import { DaySheet } from './DaySheet'
 import { LAYERS } from './layers'
 import { Month } from './Month'
@@ -14,7 +14,7 @@ export function CalendarPage() {
   const { layer, setLayer, openDay, setOpenDay } = useUI()
   const drawing = useDrawing((s) => s.active)
   const setDrawing = useDrawing((s) => s.setActive)
-  const [themeOpen, setThemeOpen] = useState(false)
+  const [settingsOpen, setSettingsOpen] = useState(false)
   const months = useMemo(() => monthRange(), [])
   const scroller = useRef<HTMLDivElement>(null)
 
@@ -34,7 +34,7 @@ export function CalendarPage() {
         <button className="chip" onClick={() => scrollToThisMonth(true)}>
           Today
         </button>
-        <button className="iconbtn" aria-label="Theme" onClick={() => setThemeOpen(true)}>
+        <button className="iconbtn" aria-label="Settings" onClick={() => setSettingsOpen(true)}>
           <PaletteIcon />
         </button>
       </header>
@@ -61,7 +61,7 @@ export function CalendarPage() {
       )}
 
       {openDay && <DaySheet date={openDay} />}
-      {themeOpen && <ThemeSheet onClose={() => setThemeOpen(false)} />}
+      {settingsOpen && <SettingsSheet onClose={() => setSettingsOpen(false)} />}
     </>
   )
 }

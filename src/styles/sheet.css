@@ -304,3 +304,40 @@
 .themecard .preview i {
   border-radius: 5px;
 }
+
+/* Linked-calendar events: read-only cards in the day sheet. */
+.entries > li.event {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 1.5px dashed var(--line);
+  border-radius: 14px 11px 15px 12px / 12px 15px 11px 14px;
+}
+
+.entries > li.event .entry-text {
+  color: var(--ink);
+}
+
+.linkcal {
+  margin-top: 22px;
+}
+
+.linkcal-form {
+  display: grid;
+  gap: 8px;
+}
+
+.linkcal-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.linkcal-status span {
+  flex: 1;
+}
