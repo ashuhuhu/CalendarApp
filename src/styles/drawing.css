@@ -1,0 +1,160 @@
+.ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ink.active {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.drawbar {
+  position: fixed;
+  left: 8px;
+  right: 8px;
+  bottom: calc(var(--bottom) + 74px);
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 0 12px 10px;
+  display: grid;
+  gap: 10px;
+  z-index: 6;
+  animation: tray-up 0.2s ease-out;
+}
+
+@keyframes tray-up {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+}
+
+/* Tools stand in a row and the chosen one rises, like pens in a tray. */
+.tools {
+  display: flex;
+  justify-content: space-around;
+  height: 74px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+.toolpick {
+  width: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  transform: translateY(16px);
+  transition: transform 0.15s ease-out;
+}
+
+.toolpick.on {
+  transform: translateY(2px);
+}
+
+.toolpick svg {
+  width: 34px;
+  height: 54px;
+  stroke: none;
+}
+
+.toolpick svg * {
+  stroke-width: 1.2;
+}
+
+.toolpick span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--soft);
+  line-height: 14px;
+  opacity: 0;
+}
+
+.toolpick.on span {
+  opacity: 1;
+  color: var(--ink);
+}
+
+.colors {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.colors.muted {
+  opacity: 0.45;
+}
+
+.swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  border: 3px solid var(--card);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.swatch.on {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.swatch.picker {
+  position: relative;
+  background: conic-gradient(#e57373, #f0d77a, #81c784, #64b5f6, #ba68c8, #e57373);
+  cursor: pointer;
+}
+
+.swatch.picker input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  min-height: 0;
+  cursor: pointer;
+}
+
+.drawbar .row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.sizes {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+
+.sizebtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+}
+
+.sizebtn.on {
+  background: var(--tile);
+}
+
+.toolbtn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  background: var(--tile);
+}
+
+.toolbtn.done {
+  background: var(--accent);
+  color: var(--accent-ink);
+}

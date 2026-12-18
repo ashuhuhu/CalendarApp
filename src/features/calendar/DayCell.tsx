@@ -1,0 +1,50 @@
+import { memo } from 'react'
+import type { Photo } from '../../data/db'
+import { usePhotoUrl } from '../../lib/usePhotoUrl'
+import type { DaySummary } from './layers'
+
+interface Props {
+  day: number
+  isToday: boolean
+  summary?: DaySummary
+  tint?: string
+  cover?: Photo
+  onOpen: () => void
+}
+
+/** One day tile. Layer-agnostic: it only draws what the layer's summary says. */
+export const DayCell = memo(function DayCell({ day, isToday, summary, tint, cover, onOpen }: Props) {
+  const lines = summary?.lines ?? []
+  const shown = lines.slice(0, cover ? 1 : 3)
+  return (
+    <button
+      className={'cell' + (isToday ? ' today' : '')}
+      style={tint ? { background: tint } : undefined}
+      onClick={onOpen}
+      aria-label={`Day ${day}`}
+    >
+      <span className="num">{day}</span>
+      {cover && <Sticker photo={cover} small={lines.length > 0} />}
+      {shown.length > 0 && (
+        <span className="lines">
+          {shown.map((l) => (
+            <span key={l.id} className={'line ' + l.tone}>
+              {l.text}
+            </span>
+          ))}
+        </span>
+      )}
+      {summary?.badge && <span className="badge">{summary.badge}</span>}
+    </button>
+  )
+})
+
+function Sticker({ photo, small }: { photo: Photo; small: boolean }) {
+  const url = usePhotoUrl(photo.blob)
+  if (!url) return null
+  return (
+    <span className={'sticker' + (small ? ' small' : '')} style={{ rotate: `${photo.rotation}deg` }}>
+      <img src={url} alt="" draggable={false} />
+    </span>
+  )
+}

@@ -1,0 +1,67 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useUI } from '../../app/uiStore'
+import { monthRange, toMonthKey } from '../../lib/dates'
+import { Tabs } from '../../ui/Tabs'
+import { DrawToolbar } from '../drawing/DrawToolbar'
+import { useDrawing } from '../drawing/drawingStore'
+import { ThemeSheet } from '../settings/ThemeSheet'
+import { DaySheet } from './DaySheet'
+import { LAYERS } from './layers'
+import { Month } from './Month'
+import { PaletteIcon, PencilIcon } from '../../ui/icons'
+
+export function CalendarPage() {
+  const { layer, setLayer, openDay, setOpenDay } = useUI()
+  const drawing = useDrawing((s) => s.active)
+  const setDrawing = useDrawing((s) => s.setActive)
+  const [themeOpen, setThemeOpen] = useState(false)
+  const months = useMemo(() => monthRange(), [])
+  const scroller = useRef<HTMLDivElement>(null)
+
+  const scrollToThisMonth = (smooth: boolean) =>
+    scroller.current
+      ?.querySelector(`[data-month="${toMonthKey(new Date())}"]`)
+      ?.scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' })
+
+  useEffect(() => {
+    scrollToThisMonth(false)
+  }, [])
+
+  return (
+    <>
+      <header className="topbar">
+        <Tabs tabs={LAYERS.map((l) => ({ id: l.id, label: l.label }))} value={layer} onChange={setLayer} />
+        <button className="chip" onClick={() => scrollToThisMonth(true)}>
+          Today
+        </button>
+        <button className="iconbtn" aria-label="Theme" onClick={() => setThemeOpen(true)}>
+          <PaletteIcon />
+        </button>
+      </header>
+
+      <main ref={scroller} className={'months' + (drawing ? ' drawing' : '')}>
+        {months.map((m) => (
+          <Month key={toMonthKey(m)} month={m} />
+        ))}
+      </main>
+
+      {drawing ? (
+        <DrawToolbar />
+      ) : (
+        <button
+          className="fab"
+          aria-label="Draw"
+          onClick={() => {
+            setOpenDay(null)
+            setDrawing(true)
+          }}
+        >
+          <PencilIcon />
+        </button>
+      )}
+
+      {openDay && <DaySheet date={openDay} />}
+      {themeOpen && <ThemeSheet onClose={() => setThemeOpen(false)} />}
+    </>
+  )
+}

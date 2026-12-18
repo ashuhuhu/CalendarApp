@@ -1,12 +1,19 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { registerSW } from 'virtual:pwa-register'
-import App from './App'
-import { requestPersistence } from './db'
-import './styles.css'
+import { App } from './app/App'
+import { applySavedTheme } from './app/themes'
+import { requestPersistentStorage } from './lib/persistence'
+import './styles/theme.css'
+import './styles/base.css'
+import './styles/calendar.css'
+import './styles/drawing.css'
+import './styles/sheet.css'
+import './styles/todo.css'
 
+applySavedTheme()
 registerSW({ immediate: true })
-requestPersistence()
+requestPersistentStorage()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
