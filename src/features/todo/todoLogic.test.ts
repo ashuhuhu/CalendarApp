@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { Todo } from '../../data/db'
-import { isOverdue, selectTab } from './todoLogic'
+import type { Todo, TodoGroup } from '../../data/db'
+import { isOverdue, sectionTasks, selectTab } from './todoLogic'
 
 const todo = (over: Partial<Todo>): Todo => ({
   id: Math.random().toString(36),
@@ -35,6 +35,42 @@ describe('selectTab', () => {
 
   it('shows finished tasks under Completed, most recent first', () => {
     expect(ids('completed')).toEqual(['finished-later', 'finished'])
+  })
+})
+
+const group = (id: string): TodoGroup => ({
+  id,
+  title: id,
+  emoji: '',
+  repeat: 'none',
+  lastReset: '2026-12-18',
+  order: 0,
+  createdAt: 0,
+})
+
+describe('sectionTasks', () => {
+  const groups = [group('home'), group('uni'), group('empty')]
+  const all = [
+    todo({ id: 'a', groupId: 'home' }),
+    todo({ id: 'b', groupId: 'home', done: true }),
+    todo({ id: 'c', groupId: 'uni', due: '2026-12-20' }),
+    todo({ id: 'd' }),
+    todo({ id: 'orphan', groupId: 'deleted-group' }),
+  ]
+  const run = (tab: Parameters<typeof selectTab>[0]) => sectionTasks(tab, selectTab(tab, all), groups, all)
+
+  it('splits a tab into loose tasks and group sections with whole-group progress', () => {
+    const { loose, sections } = run('nodate')
+    expect(loose.map((t) => t.id)).toEqual(['d', 'orphan'])
+    expect(sections.map((s) => [s.group.id, s.items.map((t) => t.id), `${s.done}/${s.total}`])).toEqual([
+      ['home', ['a'], '1/2'],
+      ['empty', [], '0/0'],
+    ])
+  })
+
+  it('hides groups with nothing on the tab, but keeps empty groups off Completed', () => {
+    expect(run('upcoming').sections.map((s) => s.group.id)).toEqual(['uni', 'empty'])
+    expect(run('completed').sections.map((s) => s.group.id)).toEqual(['home'])
   })
 })
 
