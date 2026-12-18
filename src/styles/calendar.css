@@ -108,17 +108,15 @@
   display: flex;
   flex-direction: column;
   margin-top: auto;
-  font: 600 14px/0.95 var(--hand);
+  font: 600 14px/1.1 var(--note-font);
   overflow: hidden;
 }
 
 .line {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  white-space: nowrap;
   overflow: hidden;
-  overflow-wrap: anywhere;
-  color: var(--memory);
+  text-overflow: ellipsis;
+  color: var(--note-color);
 }
 
 .line.plan {
@@ -134,8 +132,10 @@
 .badge {
   position: absolute;
   right: 3px;
-  top: 3px;
-  font-size: 9px;
+  top: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--soft);
 }
 
 .sticker {

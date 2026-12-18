@@ -30,6 +30,27 @@ export interface DayStyle {
   tint: string | null
 }
 
+/** Nutrients for one food log item; grams except calories (kcal). */
+export interface Nutrients {
+  calories: number
+  protein: number
+  carbs: number
+  fat: number
+  fibre: number
+  sugar: number
+}
+
+/** One thing eaten, logged on the Eats tab. */
+export interface FoodLog {
+  id: string
+  date: DateKey
+  text: string
+  createdAt: number
+  /** Filled in by the nutrition lookup; null until then, or when it isn't connected. */
+  nutrients: Nutrients | null
+}
+
+/** Legacy: per-meal fields from the first version. Migrated into foodLogs in version 2. */
 export interface Meals {
   date: DateKey
   breakfast: string
@@ -89,6 +110,7 @@ export const db = new Dexie('scrapbook-calendar') as Dexie & {
   entries: EntityTable<Entry, 'id'>
   dayStyles: EntityTable<DayStyle, 'key'>
   meals: EntityTable<Meals, 'date'>
+  foodLogs: EntityTable<FoodLog, 'id'>
   photos: EntityTable<Photo, 'id'>
   ink: EntityTable<Ink, 'key'>
   todoGroups: EntityTable<TodoGroup, 'id'>
@@ -104,3 +126,22 @@ db.version(1).stores({
   todoGroups: 'id, order',
   todos: 'id, groupId, done, due',
 })
+
+// Version 2: Eats became a quick log. Each non-empty meal becomes its own log item; water is dropped.
+db.version(2)
+  .stores({ foodLogs: 'id, date' })
+  .upgrade(async (tx) => {
+    const meals = (await tx.table('meals').toArray()) as Meals[]
+    const logs: FoodLog[] = meals.flatMap((m, i) =>
+      (['breakfast', 'lunch', 'dinner', 'snacks'] as const)
+        .filter((name) => m[name].trim())
+        .map((name, j) => ({
+          id: `migrated-${m.date}-${name}`,
+          date: m.date,
+          text: m[name].trim(),
+          createdAt: i * 10 + j,
+          nutrients: null,
+        })),
+    )
+    await tx.table('foodLogs').bulkPut(logs)
+  })

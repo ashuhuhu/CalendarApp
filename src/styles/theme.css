@@ -16,7 +16,8 @@
   --line: #e3dbd0;
   --accent: #a35d5b;
   --accent-ink: #ffffff;
-  --memory: #b0646f;
+  --note-font: 'Caveat', 'Bradley Hand', cursive;
+  --note-color: var(--accent);
   --plan: #6f7fa6;
   --card: #fcfaf7;
   --card-strong: #ffffff;
@@ -45,7 +46,8 @@
   --line: #ddd3c4;
   --accent: #26314f;
   --accent-ink: #f7f1e8;
-  --memory: #b25b6b;
+  --note-font: 'Patrick Hand', 'Chalkboard SE', cursive;
+  --note-color: var(--ink);
   --plan: #3f5a96;
   --card: #fbf7f1;
   --card-strong: #ffffff;

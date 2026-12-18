@@ -3,7 +3,7 @@
 A scrapbook-style calendar for iPhone, installed from a link to the Home Screen.
 
 - **Calendar tab:** plans and things that happened, photos as stickers, a colour per day, and free drawing over the month.
-- **Eats tab:** the same month grid with meals, water and food photos on top, and its own drawing layer.
+- **Eats tab:** the same month grid with a quick food log on top: type what you just ate and it's added to the day. Food photos and its own drawing layer too. Nutrient totals appear once a nutrition service is connected (see `src/features/eats/nutrition.ts`).
 - **To-do:** tasks and groups with sub-tasks, progress counts, dates and weekly or monthly repeats.
 
 Everything is stored on the phone (IndexedDB) and works offline. Drawing has pen, pencil, highlighter and eraser with preset colours, sizes and a colour picker. Two themes, Paper and Sketch, are in the palette menu.
@@ -33,8 +33,9 @@ src/
   data/       Database schema and one module per table; the only code that touches IndexedDB
   features/
     calendar/ Month grid, day tiles, day sheet
-      layers/ One file per top tab (calendarLayer, foodLayer); index.ts lists them
+      layers/ One file per top tab (calendarLayer, eatsLayer); index.ts lists them
     drawing/  Canvas layer, brushes, pen tray, undo
+    eats/     Nutrition lookup interface and totals
     todo/     To-do page; todoLogic.ts holds the pure rules (tabs, repeats)
     settings/ Theme picker
   lib/        Small helpers with no UI: dates, ids, today, photo URLs

@@ -73,6 +73,7 @@
 }
 
 .tints {
+  margin-top: 14px;
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
@@ -109,68 +110,92 @@
 
 .entry-text {
   flex: 1;
-  font: 600 22px/1.1 var(--hand);
-  color: var(--memory);
+  font: 600 22px/1.1 var(--note-font);
+  color: var(--note-color);
   overflow-wrap: anywhere;
 }
 
-.entry.plan .entry-text {
-  color: var(--plan);
-}
-
-.entry.done .entry-text {
-  text-decoration: line-through;
-  opacity: 0.55;
-}
-
-.heart {
-  width: 24px;
-  text-align: center;
-  color: var(--memory);
-}
-
-.add-row {
-  display: flex;
+.quickadd {
+  display: grid;
   gap: 8px;
+  margin-bottom: 10px;
 }
 
-.meals {
-  display: grid;
-  gap: 10px;
+.quickadd textarea {
+  font: 600 24px/1.2 var(--note-font);
+  color: var(--note-color);
+  min-height: 108px;
+  border-radius: 14px;
+  padding: 12px 14px;
 }
 
-.meal {
-  display: grid;
-  gap: 4px;
+.quickadd textarea:focus-visible {
+  outline: none;
+  border-color: var(--soft);
 }
 
-.meal-name {
-  font-size: 14px;
+.quickadd textarea::placeholder {
+  color: var(--soft);
+  opacity: 0.7;
+}
+
+.quickadd .addbtn {
+  justify-self: end;
+  min-width: 96px;
+}
+
+.time {
+  flex: none;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--soft);
+  width: 38px;
+}
+
+.kcal {
+  flex: none;
+  font-size: 13px;
   font-weight: 700;
   color: var(--soft);
 }
 
-.water-row {
+.totals {
   display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
+  margin-bottom: 10px;
 }
 
-.glasses {
-  display: flex;
-  gap: 6px;
+.total {
+  background: var(--tile);
+  border-radius: 12px;
+  padding: 8px 4px;
+  text-align: center;
+  display: grid;
 }
 
-.glass {
-  width: 32px;
-  height: 40px;
-  border: 1.8px solid var(--plan);
-  border-radius: 4px 4px 10px 10px;
-  opacity: 0.5;
+.total strong {
+  font-size: 17px;
 }
 
-.glass.full {
-  background: linear-gradient(transparent 30%, color-mix(in srgb, var(--plan) 40%, transparent) 30%);
-  opacity: 1;
+.total span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--soft);
+}
+
+.total.main {
+  grid-column: 1 / -1;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.total.main strong {
+  font-size: 26px;
+}
+
+.total.main span {
+  color: inherit;
 }
 
 .photos {

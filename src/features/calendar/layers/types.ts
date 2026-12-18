@@ -5,7 +5,7 @@ import type { DateKey, LayerId } from '../../../data/db'
 export interface CellLine {
   id: string
   text: string
-  tone: 'plan' | 'memory' | 'done'
+  tone: 'memory' | 'plan' | 'done'
 }
 
 /** What a layer shows inside one day tile. */
@@ -17,7 +17,7 @@ export interface DaySummary {
 
 /**
  * One overlay on the shared month grid: the Calendar and Food tabs are each one of these.
- * To add a tab: add its id to `LayerId`, write a layer file like `foodLayer.tsx`, and list it in `layers/index.ts`.
+ * To add a tab: add its id to `LayerId`, write a layer file like `eatsLayer.tsx`, and list it in `layers/index.ts`.
  * Tints, photos and drawing work on every layer without extra code.
  */
 export interface CalendarLayer {

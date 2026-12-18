@@ -7,7 +7,7 @@ import { getLayer } from './layers'
 import { PhotoStrip } from './PhotoStrip'
 import { TintPicker } from './TintPicker'
 
-/** The sheet for one day: tint, the active layer's editor, and photos. */
+/** The sheet for one day: the active layer's editor first (focused), then photos and tile colour. */
 export function DaySheet({ date }: { date: DateKey }) {
   const layer = getLayer(useUI((s) => s.layer))
   const close = () => useUI.getState().setOpenDay(null)
@@ -23,9 +23,9 @@ export function DaySheet({ date }: { date: DateKey }) {
         </div>
         <span className="layer-pill">{layer.label}</span>
       </div>
-      <TintPicker date={date} layer={layer.id} />
       <DayEditor date={date} />
       <PhotoStrip date={date} layer={layer.id} />
+      <TintPicker date={date} layer={layer.id} />
     </Sheet>
   )
 }
