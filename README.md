@@ -20,7 +20,7 @@ Cloudflare Worker in `server/calendar-proxy/` fetches it for the app and expands
 1. Create a free Cloudflare account. Copy its **Account ID**, and create an API token from the **Edit Cloudflare Workers** template.
 2. In this repo, **Settings → Secrets and variables → Actions**, add secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 3. Run the **Deploy calendar proxy** workflow (Actions tab). Its log shows the worker's address, like `https://calendar-proxy.<you>.workers.dev`.
-4. Add that address as a repository **variable** `CALENDAR_PROXY_URL`, then re-run **Deploy to GitHub Pages**.
+4. Put that address in `.env.production` as `VITE_CALENDAR_PROXY_URL` and merge to `main`; Pages redeploys.
 5. In the app, tap the palette button → iPhone calendar, and paste the calendar's public link (Calendar app → Calendars → ⓘ → Public Calendar → Share Link).
 
 The worker only fetches iCloud links and only answers this app's site. Events are read-only in the app.
