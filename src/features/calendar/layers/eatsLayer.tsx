@@ -43,7 +43,12 @@ function EatsEditor({ date }: { date: DateKey }) {
 
   return (
     <div className="block">
-      <QuickAdd id="food-text" placeholder="What did you just eat?" onAdd={(text) => logFood(date, text)} />
+      <QuickAdd
+        id="food-text"
+        label="Food"
+        placeholder="What did you just eat?"
+        onAdd={(text) => logFood(date, text)}
+      />
       {counted > 0 && (
         <div className="totals" aria-label="Day totals">
           {NUTRIENT_KEYS.map((k) => (

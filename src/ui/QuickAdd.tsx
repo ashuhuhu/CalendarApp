@@ -5,11 +5,14 @@ import { useState } from 'react'
  */
 export function QuickAdd({
   id,
+  label,
   placeholder,
   onAdd,
 }: {
   id: string
-  placeholder: string
+  /** Accessible name for the box (it has no visible label). */
+  label: string
+  placeholder?: string
   onAdd: (text: string) => void
 }) {
   const [text, setText] = useState('')
@@ -35,6 +38,7 @@ export function QuickAdd({
         rows={3}
         value={text}
         placeholder={placeholder}
+        aria-label={label}
         enterKeyHint="done"
         onChange={(e) => setText(e.target.value)}
         onKeyDown={(e) => {

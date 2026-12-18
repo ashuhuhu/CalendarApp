@@ -26,7 +26,7 @@ function EntriesEditor({ date }: { date: DateKey }) {
     <div className="block">
       <QuickAdd
         id="entry-text"
-        placeholder="Add something to this day…"
+        label="Note for this day"
         onAdd={(text) => {
           addEntry(date, text)
           useUI.getState().setOpenDay(null) // Straight back to the calendar, with the note in its square.
