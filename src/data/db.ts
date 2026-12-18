@@ -107,6 +107,15 @@ export interface Todo {
   doneAt: number | null
 }
 
+/** One day's slice of an event from the linked iPhone (iCloud) calendar. Read-only; replaced on every sync. */
+export interface LinkedEvent {
+  id: string // occurrence id + date, unique per day
+  date: DateKey
+  /** Start time as HH:mm on the event's first day; null for all-day events and following days. */
+  time: string | null
+  title: string
+}
+
 export const db = new Dexie('scrapbook-calendar') as Dexie & {
   entries: EntityTable<Entry, 'id'>
   dayStyles: EntityTable<DayStyle, 'key'>
@@ -116,6 +125,7 @@ export const db = new Dexie('scrapbook-calendar') as Dexie & {
   ink: EntityTable<Ink, 'key'>
   todoGroups: EntityTable<TodoGroup, 'id'>
   todos: EntityTable<Todo, 'id'>
+  linkedEvents: EntityTable<LinkedEvent, 'id'>
 }
 
 db.version(1).stores({
@@ -146,3 +156,6 @@ db.version(2)
     )
     await tx.table('foodLogs').bulkPut(logs)
   })
+
+// Version 3: events from a linked iCloud calendar.
+db.version(3).stores({ linkedEvents: 'id, date' })

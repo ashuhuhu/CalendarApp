@@ -5,7 +5,7 @@ import type { DateKey, LayerId } from '../../../data/db'
 export interface CellLine {
   id: string
   text: string
-  tone: 'memory' | 'plan' | 'done'
+  tone: 'event' | 'memory' | 'plan' | 'done'
 }
 
 /** What a layer shows inside one day tile. */
