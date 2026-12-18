@@ -1,7 +1,8 @@
 import { useState } from 'react'
 
 /**
- * A big text box that's focused as soon as it appears. Return adds; Shift+Return starts a new line.
+ * A big text box that's focused as soon as it appears. The keyboard's Return/Done key adds the text.
+ * Line breaks are caught in onChange as well as keydown, because iOS keyboards don't always send an Enter keydown.
  */
 export function QuickAdd({
   id,
@@ -17,9 +18,9 @@ export function QuickAdd({
 }) {
   const [text, setText] = useState('')
 
-  const add = () => {
-    const value = text.trim()
-    if (!value) return
+  const add = (raw = text) => {
+    const value = raw.trim()
+    if (!value) return setText('')
     onAdd(value)
     setText('')
   }
@@ -40,9 +41,13 @@ export function QuickAdd({
         placeholder={placeholder}
         aria-label={label}
         enterKeyHint="done"
-        onChange={(e) => setText(e.target.value)}
+        onChange={(e) => {
+          const value = e.target.value
+          if (value.includes('\n')) add(value.replace(/\n/g, ' '))
+          else setText(value)
+        }}
         onKeyDown={(e) => {
-          if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+          if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
             e.preventDefault()
             add()
           }

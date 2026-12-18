@@ -71,7 +71,7 @@ select {
 
 textarea {
   resize: none;
-  font: 600 20px/1.2 var(--note-font);
+  font: 400 20px/1.2 var(--note-font);
 }
 
 /* ---------- layout ---------- */

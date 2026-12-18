@@ -30,6 +30,21 @@ function EntriesEditor({ date }: { date: DateKey }) {
   const todos = useTodosDueOn(date)
   return (
     <div className="block">
+      {(!!entries?.length || !!todos?.length) && (
+        <ul className="entries">
+          {entries?.map((en) => (
+            <li key={en.id} className="entry">
+              <span className="entry-text">{en.text}</span>
+              <button className="x" aria-label="Delete" onClick={() => deleteEntry(en.id)}>
+                ×
+              </button>
+            </li>
+          ))}
+          {todos?.map((t) => (
+            <TodoItemView key={t.id} todo={t} editing={false} showDue={false} />
+          ))}
+        </ul>
+      )}
       <QuickAdd
         id="entry-text"
         label="Note for this day"
@@ -38,23 +53,6 @@ function EntriesEditor({ date }: { date: DateKey }) {
           useUI.getState().setOpenDay(null) // Straight back to the calendar, with the note in its square.
         }}
       />
-      <ul className="entries">
-        {entries?.map((en) => (
-          <li key={en.id} className="entry">
-            <span className="entry-text">{en.text}</span>
-            <button className="x" aria-label="Delete" onClick={() => deleteEntry(en.id)}>
-              ×
-            </button>
-          </li>
-        ))}
-      </ul>
-      {todos && todos.length > 0 && (
-        <ul className="todo-list">
-          {todos.map((t) => (
-            <TodoItemView key={t.id} todo={t} editing={false} showDue={false} />
-          ))}
-        </ul>
-      )}
     </div>
   )
 }

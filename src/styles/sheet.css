@@ -96,21 +96,27 @@
 
 .entries {
   list-style: none;
-  margin: 0;
+  margin: 0 0 12px;
   padding: 0;
+  display: grid;
+  gap: 8px;
 }
 
-.entry {
+/* Each thing already on the day sits in its own card above the text box. */
+.entries > li {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 44px;
-  border-bottom: 1px dashed var(--line);
+  min-height: 48px;
+  padding: 8px 8px 8px 14px;
+  background: var(--tile);
+  border: 0;
+  border-radius: 14px 11px 15px 12px / 12px 15px 11px 14px;
 }
 
 .entry-text {
   flex: 1;
-  font: 600 22px/1.1 var(--note-font);
+  font: 400 22px/1.15 var(--note-font);
   color: var(--note-color);
   overflow-wrap: anywhere;
 }
@@ -122,7 +128,7 @@
 }
 
 .quickadd textarea {
-  font: 600 24px/1.2 var(--note-font);
+  font: 400 22px/1.25 var(--note-font);
   color: var(--note-color);
   min-height: 108px;
   border-radius: 14px;

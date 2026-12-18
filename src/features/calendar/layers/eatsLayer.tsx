@@ -43,12 +43,6 @@ function EatsEditor({ date }: { date: DateKey }) {
 
   return (
     <div className="block">
-      <QuickAdd
-        id="food-text"
-        label="Food"
-        placeholder="What did you just eat?"
-        onAdd={(text) => logFood(date, text)}
-      />
       {counted > 0 && (
         <div className="totals" aria-label="Day totals">
           {NUTRIENT_KEYS.map((k) => (
@@ -59,18 +53,26 @@ function EatsEditor({ date }: { date: DateKey }) {
           ))}
         </div>
       )}
-      <ul className="entries">
-        {logs?.map((log) => (
-          <li key={log.id} className="entry food">
-            <span className="time">{format(log.createdAt, 'HH:mm')}</span>
-            <span className="entry-text">{log.text}</span>
-            {log.nutrients && <span className="kcal">{Math.round(log.nutrients.calories)} kcal</span>}
-            <button className="x" aria-label="Delete" onClick={() => deleteFoodLog(log.id)}>
-              ×
-            </button>
-          </li>
-        ))}
-      </ul>
+      {!!logs?.length && (
+        <ul className="entries">
+          {logs?.map((log) => (
+            <li key={log.id} className="entry food">
+              <span className="time">{format(log.createdAt, 'HH:mm')}</span>
+              <span className="entry-text">{log.text}</span>
+              {log.nutrients && <span className="kcal">{Math.round(log.nutrients.calories)} kcal</span>}
+              <button className="x" aria-label="Delete" onClick={() => deleteFoodLog(log.id)}>
+                ×
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <QuickAdd
+        id="food-text"
+        label="Food"
+        placeholder="What did you just eat?"
+        onAdd={(text) => logFood(date, text)}
+      />
     </div>
   )
 }

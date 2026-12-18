@@ -2,7 +2,7 @@
   flex: 1;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding: 0 10px calc(var(--bottom) + 96px);
+  padding: 0 6px calc(var(--bottom) + 96px);
 }
 
 .month {
@@ -49,12 +49,12 @@
 /* Slightly uneven corners so tiles look cut by hand. */
 .cell {
   position: relative;
-  aspect-ratio: 0.78;
+  aspect-ratio: 0.6;
   border-radius: 11px 8px 12px 9px / 9px 12px 8px 11px;
   background: var(--tile);
   overflow: hidden;
   text-align: left;
-  padding: 3px 4px;
+  padding: 4px 4px 5px;
   display: flex;
   flex-direction: column;
 }
@@ -107,15 +107,19 @@
   z-index: 1;
   display: flex;
   flex-direction: column;
-  margin-top: auto;
-  font: 600 14px/1.1 var(--note-font);
+  gap: 1px;
+  margin-top: 4px;
+  font: 400 12px/1.2 var(--note-font);
   overflow: hidden;
 }
 
 .line {
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: break-word;
+  hyphens: auto;
   color: var(--note-color);
 }
 
