@@ -1,0 +1,61 @@
+/*
+ * Themes. Every colour and font the app uses is a token here.
+ * To add a theme: copy a block, change the values, and add it to THEMES in src/app/themes.ts.
+ */
+
+:root,
+:root[data-theme='paper'] {
+  color-scheme: light;
+  --paper: #f7f4ee;
+  --tile: #eee8df;
+  --tile-today: #e2d4c3;
+  --frame: transparent;
+  --frame-pad: 0px;
+  --ink: #3a3330;
+  --soft: #8f847d;
+  --line: #e3dbd0;
+  --accent: #a35d5b;
+  --accent-ink: #ffffff;
+  --note-font: 'Patrick Hand', 'Chalkboard SE', cursive;
+  --note-color: var(--accent);
+  --plan: #6f7fa6;
+  --card: #fcfaf7;
+  --card-strong: #ffffff;
+  --shadow: 0 6px 24px rgb(90 70 60 / 0.12);
+  --title-font: 'Caveat', 'Bradley Hand', cursive;
+  --title-weight: 600;
+  --title-size: 44px;
+  --title-color: var(--accent);
+  --weekday-font: var(--ui);
+  --weekday-color: var(--soft);
+  --num-font: var(--ui);
+  --hand: 'Caveat', 'Bradley Hand', cursive;
+  --ui: 'Nunito', -apple-system, system-ui, sans-serif;
+  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .35 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hand-drawn: cream tiles inside a thick navy frame. */
+:root[data-theme='sketch'] {
+  --paper: #f4ede3;
+  --tile: #f7f1e8;
+  --tile-today: #e9d7bd;
+  --frame: #26314f;
+  --frame-pad: 7px;
+  --ink: #26314f;
+  --soft: #6d7389;
+  --line: #ddd3c4;
+  --accent: #26314f;
+  --accent-ink: #f7f1e8;
+  --note-font: 'Patrick Hand', 'Chalkboard SE', cursive;
+  --note-color: var(--ink);
+  --plan: #3f5a96;
+  --card: #fbf7f1;
+  --card-strong: #ffffff;
+  --title-font: 'Gluten', 'Chalkboard SE', cursive;
+  --title-weight: 700;
+  --title-size: 36px;
+  --title-color: var(--frame);
+  --weekday-font: 'Gluten', 'Chalkboard SE', cursive;
+  --weekday-color: var(--frame);
+  --num-font: 'Patrick Hand', 'Chalkboard SE', cursive;
+}
