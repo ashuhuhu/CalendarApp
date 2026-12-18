@@ -198,28 +198,6 @@ textarea {
 
 /* ---------- shared controls ---------- */
 
-.seg {
-  display: inline-flex;
-  background: var(--tile);
-  border-radius: 10px;
-  padding: 3px;
-  margin-bottom: 8px;
-}
-
-.seg button {
-  min-height: 34px;
-  padding: 0 16px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--soft);
-}
-
-.seg button.on {
-  background: var(--card-strong);
-  color: var(--ink);
-}
-
 .check {
   flex: none;
   width: 24px;

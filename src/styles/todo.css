@@ -10,24 +10,12 @@
   padding: 0;
 }
 
-.todo-list.sub {
-  padding-left: 30px;
-}
-
-.group {
-  margin-bottom: 10px;
-}
-
 .todo-row {
   display: flex;
   align-items: center;
   gap: 10px;
   min-height: 48px;
   border-bottom: 1px dashed var(--line);
-}
-
-.group-head .todo-text {
-  font-weight: 700;
 }
 
 .todo-text {
@@ -42,28 +30,6 @@
 
 .emoji {
   margin-right: 6px;
-}
-
-.repeat {
-  color: var(--soft);
-  font-size: 18px;
-}
-
-.group-meta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-left: 34px;
-  min-height: 32px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--soft);
-}
-
-.tag {
-  background: var(--tile);
-  border-radius: 6px;
-  padding: 2px 8px;
 }
 
 .due {

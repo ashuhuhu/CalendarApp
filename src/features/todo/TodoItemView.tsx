@@ -4,7 +4,7 @@ import { deleteTodo, setTodoDone } from '../../data/todos'
 import { fromDateKey, todayKey } from '../../lib/dates'
 import { isOverdue } from './todoLogic'
 
-export function TodoItemView({ todo, editing }: { todo: Todo; editing: boolean }) {
+export function TodoItemView({ todo, editing, showDue = true }: { todo: Todo; editing: boolean; showDue?: boolean }) {
   return (
     <li className={'todo-row' + (todo.done ? ' done' : '')}>
       <button
@@ -17,7 +17,9 @@ export function TodoItemView({ todo, editing }: { todo: Todo; editing: boolean }
         {todo.emoji && <span className="emoji">{todo.emoji}</span>}
         {todo.text}
       </span>
-      {todo.due && <span className={'due' + (isOverdue(todo, todayKey()) ? ' late' : '')}>{dueLabel(todo.due)}</span>}
+      {showDue && todo.due && (
+        <span className={'due' + (isOverdue(todo, todayKey()) ? ' late' : '')}>{dueLabel(todo.due)}</span>
+      )}
       {editing && (
         <button className="x" aria-label="Delete" onClick={() => deleteTodo(todo.id)}>
           ×

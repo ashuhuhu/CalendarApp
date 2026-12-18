@@ -11,12 +11,12 @@ export interface CellLine {
 /** What a layer shows inside one day tile. */
 export interface DaySummary {
   lines: CellLine[]
-  /** A tiny mark in the tile's corner, such as water drops. */
+  /** A tiny mark in the tile's corner, such as a calorie total. */
   badge?: string
 }
 
 /**
- * One overlay on the shared month grid: the Calendar and Food tabs are each one of these.
+ * One overlay on the shared month grid: the Calendar and Eats tabs are each one of these.
  * To add a tab: add its id to `LayerId`, write a layer file like `eatsLayer.tsx`, and list it in `layers/index.ts`.
  * Tints, photos and drawing work on every layer without extra code.
  */

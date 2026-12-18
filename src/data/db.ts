@@ -84,6 +84,7 @@ export interface Ink {
 
 export type Repeat = 'none' | 'weekly' | 'monthly'
 
+/** Stored shape from v1; groups aren't shown in the app for now. */
 export interface TodoGroup {
   id: string
   title: string
