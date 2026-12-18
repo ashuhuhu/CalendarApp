@@ -12,7 +12,6 @@ import { TODO_TABS, sectionTasks, selectTab, type TodoTab } from './todoLogic'
 
 const EMPTY_MESSAGES: Record<TodoTab, string> = {
   upcoming: 'Nothing coming up. Tap + to add a task.',
-  nodate: 'Tasks without a date live here.',
   completed: 'Finished things show up here.',
 }
 

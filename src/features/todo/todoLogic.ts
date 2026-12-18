@@ -1,20 +1,21 @@
 import type { DateKey, Todo, TodoGroup } from '../../data/db'
 
-export type TodoTab = 'upcoming' | 'nodate' | 'completed'
+export type TodoTab = 'upcoming' | 'completed'
 
 export const TODO_TABS: { id: TodoTab; label: string }[] = [
   { id: 'upcoming', label: 'Upcoming' },
-  { id: 'nodate', label: 'No date' },
   { id: 'completed', label: 'Completed' },
 ]
+
+/** Dated tasks first, soonest first; undated tasks after them, in the order they were added. */
+const byDueThenOrder = (a: Todo, b: Todo) =>
+  (a.due && b.due ? a.due.localeCompare(b.due) : Number(!a.due) - Number(!b.due)) || a.order - b.order
 
 /** The tasks to show on one tab, in display order. */
 export function selectTab(tab: TodoTab, todos: Todo[]): Todo[] {
   switch (tab) {
     case 'upcoming':
-      return todos.filter((t) => !t.done && t.due).sort((a, b) => a.due!.localeCompare(b.due!) || a.order - b.order)
-    case 'nodate':
-      return todos.filter((t) => !t.done && !t.due).sort((a, b) => a.order - b.order)
+      return todos.filter((t) => !t.done).sort(byDueThenOrder)
     case 'completed':
       return todos.filter((t) => t.done).sort((a, b) => (b.doneAt ?? 0) - (a.doneAt ?? 0))
   }
