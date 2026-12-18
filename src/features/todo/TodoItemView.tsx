@@ -2,11 +2,12 @@ import { differenceInCalendarDays, format } from 'date-fns'
 import type { DateKey, Todo } from '../../data/db'
 import { deleteTodo, setTodoDone } from '../../data/todos'
 import { fromDateKey, todayKey } from '../../lib/dates'
+import { SwipeRow } from '../../ui/SwipeRow'
 import { isOverdue } from './todoLogic'
 
-export function TodoItemView({ todo, editing, showDue = true }: { todo: Todo; editing: boolean; showDue?: boolean }) {
+export function TodoItemView({ todo, showDue = true }: { todo: Todo; showDue?: boolean }) {
   return (
-    <li className={'todo-row' + (todo.done ? ' done' : '')}>
+    <SwipeRow className={'todo-row' + (todo.done ? ' done' : '')} onDelete={() => deleteTodo(todo.id)}>
       <button
         className={'check' + (todo.done ? ' on' : '')}
         aria-pressed={todo.done}
@@ -20,12 +21,7 @@ export function TodoItemView({ todo, editing, showDue = true }: { todo: Todo; ed
       {showDue && todo.due && (
         <span className={'due' + (isOverdue(todo, todayKey()) ? ' late' : '')}>{dueLabel(todo.due)}</span>
       )}
-      {editing && (
-        <button className="x" aria-label="Delete" onClick={() => deleteTodo(todo.id)}>
-          ×
-        </button>
-      )}
-    </li>
+    </SwipeRow>
   )
 }
 

@@ -103,15 +103,18 @@
 }
 
 /* Each thing already on the day sits in its own card above the text box. */
-.entries > li {
+.entries .swipe {
+  border-radius: 14px 11px 15px 12px / 12px 15px 11px 14px;
+}
+
+.entries .swipe-front {
   display: flex;
   align-items: center;
   gap: 10px;
   min-height: 48px;
-  padding: 8px 8px 8px 14px;
+  padding: 8px 14px;
   background: var(--tile);
   border: 0;
-  border-radius: 14px 11px 15px 12px / 12px 15px 11px 14px;
 }
 
 .entry-text {

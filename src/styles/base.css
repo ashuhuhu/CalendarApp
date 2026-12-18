@@ -276,3 +276,28 @@ textarea {
     transition: none !important;
   }
 }
+
+/* Swipe-to-delete rows (ui/SwipeRow). */
+.swipe {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.swipe-del {
+  position: absolute;
+  inset: 0;
+  padding-right: 18px;
+  text-align: right;
+  font-weight: 700;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.swipe-front {
+  position: relative;
+  background: var(--paper);
+  transition: transform 0.2s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}

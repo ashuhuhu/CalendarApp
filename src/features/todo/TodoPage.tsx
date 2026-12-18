@@ -15,7 +15,6 @@ const EMPTY_MESSAGES: Record<TodoTab, string> = {
 export function TodoPage() {
   const [tab, setTab] = useState<TodoTab>('upcoming')
   const [adding, setAdding] = useState(false)
-  const [editing, setEditing] = useState(false)
   const todos = useTodos()
 
   const shown = todos && selectTab(tab, todos)
@@ -24,9 +23,6 @@ export function TodoPage() {
     <>
       <header className="topbar">
         <h1 className="page-title">To-do</h1>
-        <button className="chip" onClick={() => setEditing(!editing)}>
-          {editing ? 'Done' : 'Edit'}
-        </button>
       </header>
       <Tabs tabs={TODO_TABS} value={tab} onChange={setTab} className="page-tabs" />
 
@@ -34,7 +30,7 @@ export function TodoPage() {
         {shown && shown.length > 0 && (
           <ul className="todo-list">
             {shown.map((t) => (
-              <TodoItemView key={t.id} todo={t} editing={editing} />
+              <TodoItemView key={t.id} todo={t} />
             ))}
           </ul>
         )}

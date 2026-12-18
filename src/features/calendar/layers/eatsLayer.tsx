@@ -8,6 +8,7 @@ import {
   useFoodLogsForDay,
 } from '../../../data/foodLogs'
 import { QuickAdd } from '../../../ui/QuickAdd'
+import { SwipeRow } from '../../../ui/SwipeRow'
 import { NUTRIENT_KEYS, NUTRIENT_LABELS, nutrition, sumNutrients } from '../../eats/nutrition'
 import type { CalendarLayer, DaySummary } from './types'
 
@@ -56,14 +57,11 @@ function EatsEditor({ date }: { date: DateKey }) {
       {!!logs?.length && (
         <ul className="entries">
           {logs?.map((log) => (
-            <li key={log.id} className="entry food">
+            <SwipeRow key={log.id} className="entry food" onDelete={() => deleteFoodLog(log.id)}>
               <span className="time">{format(log.createdAt, 'HH:mm')}</span>
               <span className="entry-text">{log.text}</span>
               {log.nutrients && <span className="kcal">{Math.round(log.nutrients.calories)} kcal</span>}
-              <button className="x" aria-label="Delete" onClick={() => deleteFoodLog(log.id)}>
-                ×
-              </button>
-            </li>
+            </SwipeRow>
           ))}
         </ul>
       )}

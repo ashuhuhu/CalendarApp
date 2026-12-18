@@ -4,6 +4,7 @@ import type { DateKey } from '../../../data/db'
 import { todosDueBetween, useTodosDueOn } from '../../../data/todos'
 import { TodoItemView } from '../../todo/TodoItemView'
 import { QuickAdd } from '../../../ui/QuickAdd'
+import { SwipeRow } from '../../../ui/SwipeRow'
 import type { CalendarLayer, CellLine, DaySummary } from './types'
 
 /** Notes for a day, plus the to-do tasks dated that day (tickable from the day sheet). */
@@ -33,15 +34,12 @@ function EntriesEditor({ date }: { date: DateKey }) {
       {(!!entries?.length || !!todos?.length) && (
         <ul className="entries">
           {entries?.map((en) => (
-            <li key={en.id} className="entry">
+            <SwipeRow key={en.id} className="entry" onDelete={() => deleteEntry(en.id)}>
               <span className="entry-text">{en.text}</span>
-              <button className="x" aria-label="Delete" onClick={() => deleteEntry(en.id)}>
-                ×
-              </button>
-            </li>
+            </SwipeRow>
           ))}
           {todos?.map((t) => (
-            <TodoItemView key={t.id} todo={t} editing={false} showDue={false} />
+            <TodoItemView key={t.id} todo={t} showDue={false} />
           ))}
         </ul>
       )}
