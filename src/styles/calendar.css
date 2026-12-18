@@ -98,13 +98,51 @@
   color: var(--accent-ink);
 }
 
+/* What the active layer draws on a tile, laid over it below the day number. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  padding: 26px 4px 5px;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+/* Switching tabs slides the overlays (and drawings) in from the side of the new tab. */
+.months[data-slide='next'] :is(.overlay, .ink) {
+  animation: slide-from-right 0.26s ease-out;
+}
+
+.months[data-slide='prev'] :is(.overlay, .ink) {
+  animation: slide-from-left 0.26s ease-out;
+}
+
+@keyframes slide-from-right {
+  from {
+    transform: translateX(40%);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-from-left {
+  from {
+    transform: translateX(-40%);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .months[data-slide] :is(.overlay, .ink) {
+    animation: none;
+  }
+}
+
 .lines {
   position: relative;
   z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 1px;
-  margin-top: 4px;
   font: 400 12px/1.2 var(--note-font);
   overflow: hidden;
 }
@@ -115,6 +153,7 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   overflow-wrap: break-word;
+  -webkit-hyphens: auto;
   hyphens: auto;
   color: var(--note-color);
 }
@@ -166,4 +205,23 @@
 
 .months.drawing .cell {
   pointer-events: none;
+}
+
+/* Note style demo: a soft box behind each note, or a bullet before it. */
+:root[data-note-style='box'] .line {
+  background: color-mix(in srgb, currentColor 13%, transparent);
+  border-radius: 4px 3px 5px 3px;
+  padding: 0 3px;
+}
+
+:root[data-note-style='bullet'] .line {
+  padding-left: 6px;
+  text-indent: -6px;
+}
+
+:root[data-note-style='bullet'] .line::before {
+  content: '•';
+  display: inline-block;
+  width: 6px;
+  text-indent: 0;
 }

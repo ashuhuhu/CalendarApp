@@ -53,12 +53,13 @@ function MonthGrid({ month }: { month: Date }) {
             summary={data?.summaries.get(key)}
             tint={data?.tints.get(key)}
             cover={data?.covers.get(key)}
+            overlayKey={data?.layerId}
             onOpen={() => openDay(key)}
           />
         )
       })}
       {trail > 0 && <div className="cell blank" style={{ gridColumn: `span ${trail}` }} />}
-      <InkCanvas inkKey={inkKey(toMonthKey(month), layer.id)} />
+      <InkCanvas key={layer.id} inkKey={inkKey(toMonthKey(month), layer.id)} />
     </div>
   )
 }

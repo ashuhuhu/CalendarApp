@@ -17,6 +17,22 @@ export function CalendarPage() {
   const [settingsOpen, setSettingsOpen] = useState(false)
   const months = useMemo(() => monthRange(), [])
   const scroller = useRef<HTMLDivElement>(null)
+  const [slide, setSlide] = useState<'next' | 'prev' | null>(null)
+
+  /** Switches layer and slides the tiles' contents in from the side of the tab you moved to. */
+  const switchLayer = (next: typeof layer) => {
+    if (next === layer) return
+    const index = (id: typeof layer) => LAYERS.findIndex((l) => l.id === id)
+    setSlide(index(next) > index(layer) ? 'next' : 'prev')
+    setLayer(next)
+  }
+
+  // Stop sliding once the switch has played, so months that load later while scrolling just appear.
+  useEffect(() => {
+    if (!slide) return
+    const t = setTimeout(() => setSlide(null), 600)
+    return () => clearTimeout(t)
+  }, [slide, layer])
 
   const scrollToThisMonth = (smooth: boolean) =>
     scroller.current
@@ -30,7 +46,7 @@ export function CalendarPage() {
   return (
     <>
       <header className="topbar">
-        <Tabs tabs={LAYERS.map((l) => ({ id: l.id, label: l.label }))} value={layer} onChange={setLayer} />
+        <Tabs tabs={LAYERS.map((l) => ({ id: l.id, label: l.label }))} value={layer} onChange={switchLayer} />
         <button className="chip" onClick={() => scrollToThisMonth(true)}>
           Today
         </button>
@@ -39,7 +55,7 @@ export function CalendarPage() {
         </button>
       </header>
 
-      <main ref={scroller} className={'months' + (drawing ? ' drawing' : '')}>
+      <main ref={scroller} className={'months' + (drawing ? ' drawing' : '')} data-slide={slide ?? undefined}>
         {months.map((m) => (
           <Month key={toMonthKey(m)} month={m} />
         ))}
