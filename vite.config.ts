@@ -2,8 +2,8 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
-// GitHub Pages serves the app at /calendarapp/. Set BASE=./ for other hosts.
-const base = process.env.BASE ?? '/calendarapp/'
+// GitHub Pages serves the app at /CalendarApp/. Set BASE=./ for other hosts.
+const base = process.env.BASE ?? '/CalendarApp/'
 
 export default defineConfig({
   base,

@@ -10,7 +10,7 @@ Everything is stored on the phone (IndexedDB) and works offline. Settings (â€¢â€
 
 ## Use it on iPhone
 
-Open https://ashuhuhu.github.io/calendarapp/ in Safari, tap Share, then **Add to Home Screen**. Installing matters: iPhone keeps a Home Screen app's data, while plain website data can be cleared after a week without use.
+Open https://ashuhuhu.github.io/CalendarApp/ in Safari, tap Share, then **Add to Home Screen**. Installing matters: iPhone keeps a Home Screen app's data, while plain website data can be cleared after a week without use.
 
 ## Develop
 
