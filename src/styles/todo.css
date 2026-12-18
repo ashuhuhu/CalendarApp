@@ -109,16 +109,18 @@
 }
 
 .caret {
-  width: 14px;
-  font-size: 22px;
-  line-height: 1;
-  color: var(--soft);
-  rotate: 90deg;
+  /* A small chevron drawn with two borders: points down when open, right when folded. */
+  width: 8px;
+  height: 8px;
+  margin: 0 4px;
+  border: solid var(--soft);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
   transition: rotate 0.15s;
 }
 
 .group.folded .caret {
-  rotate: 0deg;
+  rotate: -45deg;
 }
 
 .group-title {

@@ -21,9 +21,7 @@ export function TodoGroupSection({
       <ul className="todo-list">
         <SwipeRow className="group-head" onDelete={() => deleteTodoGroup(group.id)}>
           <button className="group-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
-            <span className="caret" aria-hidden="true">
-              ›
-            </span>
+            <span className="caret" aria-hidden="true" />
             <span className="group-title">{groupLabel(group)}</span>
             <span className="group-count">
               {done}/{total}

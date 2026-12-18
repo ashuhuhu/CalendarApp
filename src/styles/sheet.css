@@ -119,6 +119,7 @@
 
 .entry-text {
   flex: 1;
+  min-width: 0;
   font: 400 22px/1.15 var(--note-font);
   color: var(--note-color);
   overflow-wrap: anywhere;
@@ -340,4 +341,54 @@
 
 .linkcal-status span {
   flex: 1;
+}
+
+/* A note's colour: a stripe on its card, and swatches to change it. */
+.entries .swipe-front.entry.tinted {
+  box-shadow: inset 5px 0 0 var(--note-tint);
+}
+
+.entries .tinted .entry-text {
+  color: color-mix(in srgb, var(--note-tint) 80%, var(--ink));
+}
+
+.entry-colors {
+  flex-basis: 100%;
+}
+
+.entries .swipe-front.entry {
+  flex-wrap: wrap;
+}
+
+.colordots {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 2px 0 8px;
+}
+
+.colordot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 20%, transparent);
+  padding: 0;
+}
+
+.colordot.default {
+  background: transparent;
+  border-color: var(--note-color);
+}
+
+.colordot.on {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+button.entry-text.plain {
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
 }

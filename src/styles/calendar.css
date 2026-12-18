@@ -156,6 +156,15 @@
   -webkit-hyphens: auto;
   hyphens: auto;
   color: var(--note-color);
+  /* A soft box behind each note, in the note's own colour. */
+  background: color-mix(in srgb, currentColor 13%, transparent);
+  border-radius: 4px 3px 5px 3px;
+  padding: 0 3px;
+}
+
+.line.tinted {
+  color: color-mix(in srgb, var(--line-color) 80%, var(--ink));
+  background: color-mix(in srgb, var(--line-color) 20%, transparent);
 }
 
 .line.event {
@@ -205,23 +214,4 @@
 
 .months.drawing .cell {
   pointer-events: none;
-}
-
-/* Note style demo: a soft box behind each note, or a bullet before it. */
-:root[data-note-style='box'] .line {
-  background: color-mix(in srgb, currentColor 13%, transparent);
-  border-radius: 4px 3px 5px 3px;
-  padding: 0 3px;
-}
-
-:root[data-note-style='bullet'] .line {
-  padding-left: 6px;
-  text-indent: -6px;
-}
-
-:root[data-note-style='bullet'] .line::before {
-  content: '•';
-  display: inline-block;
-  width: 6px;
-  text-indent: 0;
 }

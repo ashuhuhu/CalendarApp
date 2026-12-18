@@ -23,14 +23,18 @@ export const eatsLayer: CalendarLayer = {
     for (const [date, logs] of byDate) {
       const { total, counted } = sumNutrients(logs)
       days.set(date, {
-        lines: logs.map((l) => ({ id: l.id, text: l.text, tone: 'memory' as const })),
+        // The square shows how much was logged; the list itself is in the day sheet.
+        lines: [{ id: `${date}-count`, text: eatsCount(logs.length), tone: 'memory' }],
         badge: counted ? `${Math.round(total.calories)}` : undefined,
       })
     }
     return days
   },
+  photoReplacesLines: true,
   DayEditor: EatsEditor,
 }
+
+export const eatsCount = (n: number) => `${n} ${n === 1 ? 'eat' : 'eats'}`
 
 async function logFood(date: DateKey, text: string) {
   const id = await addFoodLog(date, text)

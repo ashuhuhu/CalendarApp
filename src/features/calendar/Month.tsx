@@ -53,6 +53,7 @@ function MonthGrid({ month }: { month: Date }) {
             summary={data?.summaries.get(key)}
             tint={data?.tints.get(key)}
             cover={data?.covers.get(key)}
+            photoOnly={layer.photoReplacesLines}
             overlayKey={data?.layerId}
             onOpen={() => openDay(key)}
           />
