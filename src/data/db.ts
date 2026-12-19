@@ -26,7 +26,12 @@ export interface Entry {
   time?: string
   /** For a note over several days, the last day (inclusive); unset for one day. */
   endDate?: DateKey
+  /** How often the note comes round again, counted from `date`; unset for a one-off. */
+  repeat?: NoteRepeat
 }
+
+export const REPEAT_KINDS = ['daily', 'weekly', 'fortnightly', 'monthly', 'yearly'] as const
+export type NoteRepeat = (typeof REPEAT_KINDS)[number]
 
 /** A day's look on one layer. */
 export interface DayStyle {
@@ -90,7 +95,7 @@ export interface Ink {
 
 export type Repeat = 'none' | 'weekly' | 'monthly'
 
-/** Stored shape from v1; groups aren't shown in the app for now. */
+/** A to-do group. `repeat` and `lastReset` are stored from v1 but not used yet. */
 export interface TodoGroup {
   id: string
   title: string
@@ -178,3 +183,6 @@ db.version(4).stores({ eventColors: 'seriesId' })
 
 // Version 5: notes can span several days, so they can be found by their last day too.
 db.version(5).stores({ entries: 'id, date, endDate' })
+
+// Version 6: repeating notes, found by their repeat so they show long after their first day.
+db.version(6).stores({ entries: 'id, date, endDate, repeat' })

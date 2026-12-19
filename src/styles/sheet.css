@@ -432,9 +432,17 @@ button.entry-text.plain {
   min-width: 40px;
 }
 
-.timing-field input {
+.timing-field input,
+.timing-field select {
   width: auto;
   min-height: 38px;
   padding: 0 10px;
   border-radius: 12px;
+}
+
+.repeat-tag {
+  margin-left: 8px;
+  font: var(--label-weight) 12px var(--label-font);
+  color: var(--soft);
+  white-space: nowrap;
 }
