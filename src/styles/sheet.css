@@ -1,6 +1,6 @@
 .backdrop {
   position: fixed;
-  inset: 0;
+  inset: var(--viewport-top, 0px) 0 var(--keyboard, 0px);
   background: rgb(60 45 40 / 0.28);
   z-index: 20;
   display: flex;
@@ -16,8 +16,14 @@
   border-radius: 22px 22px 0 0;
   padding: 8px 16px calc(var(--bottom) + 20px);
   animation: rise 0.2s ease-out;
+  transition: max-height 0.15s;
   -webkit-user-select: text;
   user-select: text;
+}
+
+/* With the keyboard up the sheet sits right on top of it, so the home-bar gap isn't needed. */
+.keyboard-open .sheet {
+  padding-bottom: 12px;
 }
 
 @keyframes fade {
@@ -159,7 +165,7 @@
   font-size: 12px;
   font-weight: 700;
   color: var(--soft);
-  width: 38px;
+  min-width: 38px;
 }
 
 .kcal {
@@ -317,8 +323,20 @@
   border-radius: 14px 11px 15px 12px / 12px 15px 11px 14px;
 }
 
+.entries > li.event {
+  flex-wrap: wrap;
+}
+
 .entries > li.event .entry-text {
   color: var(--ink);
+}
+
+.entries > li.event.tinted {
+  border-color: color-mix(in srgb, var(--note-tint) 55%, transparent);
+}
+
+.entries > li.event.tinted .entry-text {
+  color: color-mix(in srgb, var(--note-tint) 80%, var(--ink));
 }
 
 .linkcal {
@@ -391,4 +409,32 @@ button.entry-text.plain {
   border: 0;
   padding: 0;
   text-align: left;
+}
+
+/* + Time and + More days under the colour dots; each becomes a small field when tapped. */
+.note-timing {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.timing-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: var(--label-weight) 15px var(--label-font);
+  color: var(--accent);
+}
+
+.timing-field span {
+  flex: none;
+  min-width: 40px;
+}
+
+.timing-field input {
+  width: auto;
+  min-height: 38px;
+  padding: 0 10px;
+  border-radius: 12px;
 }

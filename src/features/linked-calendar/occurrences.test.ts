@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { toDayRows } from './occurrences'
+import { seriesIdOf, toDayRows } from './occurrences'
 
 describe('toDayRows', () => {
   it('spreads an all-day event over each day up to its exclusive end', () => {
@@ -39,4 +39,16 @@ describe('toDayRows', () => {
     })
     expect(rows.map((r) => r.date)).toEqual(['2026-12-21'])
   })
+})
+
+it('gives every day and repeat of an event the same series id', () => {
+  const [row] = toDayRows({
+    id: 'abc@x.com@2026-12-24',
+    title: 'Gym',
+    allDay: true,
+    start: '2026-12-24',
+    end: '2026-12-25',
+  })
+  expect(seriesIdOf(row.id)).toBe('abc@x.com')
+  expect(seriesIdOf('abc@x.com@2026-12-31#2026-12-31')).toBe('abc@x.com')
 })

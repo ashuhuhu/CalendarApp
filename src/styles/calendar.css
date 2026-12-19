@@ -172,6 +172,10 @@
   opacity: 0.75;
 }
 
+.line.event.tinted {
+  opacity: 1;
+}
+
 .line.plan {
   color: var(--plan);
 }

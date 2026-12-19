@@ -13,6 +13,12 @@ export interface Occurrence {
   end: string
 }
 
+/**
+ * The event a day row belongs to, shared by every repeat of it: row ids are `${uid}@${start}#${date}`
+ * (the proxy's occurrence id is `${uid}@${start}`).
+ */
+export const seriesIdOf = (rowId: string) => rowId.slice(0, rowId.lastIndexOf('@'))
+
 /** One row per day an occurrence covers, in the phone's own time zone. */
 export function toDayRows(occ: Occurrence): LinkedEvent[] {
   const first = occ.allDay ? fromDateKey(occ.start) : parseISO(occ.start)
