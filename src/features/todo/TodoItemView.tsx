@@ -5,7 +5,46 @@ import { fromDateKey, todayKey } from '../../lib/dates'
 import { SwipeRow } from '../../ui/SwipeRow'
 import { isOverdue } from './todoLogic'
 
-export function TodoItemView({ todo, showDue = true }: { todo: Todo; showDue?: boolean }) {
+/** While picking tasks (to move them), the tick becomes a selection circle and tapping the row selects it. */
+export interface Selection {
+  selected: boolean
+  toggle: () => void
+}
+
+export function TodoItemView({
+  todo,
+  showDue = true,
+  selection,
+}: {
+  todo: Todo
+  showDue?: boolean
+  selection?: Selection
+}) {
+  const due = showDue && todo.due && (
+    <span className={'due' + (isOverdue(todo, todayKey()) ? ' late' : '')}>{dueLabel(todo.due)}</span>
+  )
+  const text = (
+    <span className="todo-text">
+      {todo.emoji && <span className="emoji">{todo.emoji}</span>}
+      {todo.text}
+    </span>
+  )
+
+  if (selection)
+    return (
+      <li className="swipe">
+        <button
+          className={'swipe-front todo-row selectable' + (todo.done ? ' done' : '')}
+          aria-pressed={selection.selected}
+          onClick={selection.toggle}
+        >
+          <span className={'pick' + (selection.selected ? ' on' : '')} aria-hidden="true" />
+          {text}
+          {due}
+        </button>
+      </li>
+    )
+
   return (
     <SwipeRow className={'todo-row' + (todo.done ? ' done' : '')} onDelete={() => deleteTodo(todo.id)}>
       <button
@@ -14,13 +53,8 @@ export function TodoItemView({ todo, showDue = true }: { todo: Todo; showDue?: b
         aria-label={todo.done ? 'Mark not done' : 'Mark done'}
         onClick={() => setTodoDone(todo.id, !todo.done)}
       />
-      <span className="todo-text">
-        {todo.emoji && <span className="emoji">{todo.emoji}</span>}
-        {todo.text}
-      </span>
-      {showDue && todo.due && (
-        <span className={'due' + (isOverdue(todo, todayKey()) ? ' late' : '')}>{dueLabel(todo.due)}</span>
-      )}
+      {text}
+      {due}
     </SwipeRow>
   )
 }

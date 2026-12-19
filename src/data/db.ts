@@ -20,6 +20,8 @@ export interface Entry {
   text: string
   done: boolean
   createdAt: number
+  /** A colour picked for the note; unset means the theme's note colour. */
+  color?: string
 }
 
 /** A day's look on one layer. */

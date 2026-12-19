@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from 'react'
+import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
 const BUTTON_WIDTH = 84
 /** Swiping further than this share of the row deletes straight away, like iOS lists. */
@@ -10,10 +10,12 @@ const FULL_SWIPE = 0.5
  */
 export function SwipeRow({
   className = '',
+  style,
   onDelete,
   children,
 }: {
   className?: string
+  style?: CSSProperties
   onDelete: () => void
   children: ReactNode
 }) {
@@ -34,7 +36,7 @@ export function SwipeRow({
       </button>
       <div
         className={'swipe-front ' + className}
-        style={{ transform: `translateX(${offset}px)`, transition: dragging ? 'none' : undefined }}
+        style={{ ...style, transform: `translateX(${offset}px)`, transition: dragging ? 'none' : undefined }}
         onPointerDown={(e) => {
           drag.current = { x: e.clientX, y: e.clientY, base: offset, width: e.currentTarget.offsetWidth }
           moved.current = false

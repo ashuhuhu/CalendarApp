@@ -20,7 +20,7 @@
 
 .todo-text {
   flex: 1;
-  font-size: 17px;
+  font: var(--label-weight) 17px/1.25 var(--label-font);
   overflow-wrap: anywhere;
 }
 
@@ -83,4 +83,148 @@
 .field select {
   color: var(--ink);
   font-weight: 400;
+}
+
+/* ---------- groups ---------- */
+
+.group {
+  margin-top: 14px;
+}
+
+.group-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 48px;
+  border-bottom: 1.5px solid var(--line);
+}
+
+.group-toggle {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  text-align: left;
+}
+
+.caret {
+  /* A small chevron drawn with two borders: points down when open, right when folded. */
+  width: 8px;
+  height: 8px;
+  margin: 0 4px;
+  border: solid var(--soft);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  transition: rotate 0.15s;
+}
+
+.group.folded .caret {
+  rotate: -45deg;
+}
+
+.group-title {
+  flex: 1;
+  font: 600 18px/1.2 var(--label-font);
+}
+
+.group-count {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--soft);
+  background: var(--tile);
+  border-radius: 10px;
+  padding: 2px 8px;
+}
+
+.group-add {
+  width: 44px;
+  height: 44px;
+  font-size: 24px;
+  color: var(--accent);
+}
+
+.todo-list.sub {
+  padding-left: 22px;
+}
+
+/* ---------- selecting tasks ---------- */
+
+.todo-row.selectable {
+  width: 100%;
+  text-align: left;
+}
+
+.pick {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  border: 1.8px dashed var(--soft);
+}
+
+.pick.on {
+  border: 7px solid var(--accent);
+}
+
+.selectbar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(var(--bottom) + 84px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 16px;
+  border-radius: 20px;
+  background: var(--card-strong);
+  box-shadow: var(--shadow);
+  z-index: 6;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.selectbar span {
+  flex: 1;
+}
+
+.chip.danger {
+  color: var(--accent);
+}
+
+.chip:disabled {
+  opacity: 0.4;
+}
+
+.chip.on {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.groupchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.movelist {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.moveopt {
+  min-height: 52px;
+  padding: 0 16px;
+  border-radius: 14px;
+  background: var(--tile);
+  text-align: left;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.moveopt.soft {
+  background: none;
+  border: 1.5px dashed var(--line);
+  color: var(--soft);
 }
