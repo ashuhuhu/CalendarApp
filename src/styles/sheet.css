@@ -1,6 +1,6 @@
 .backdrop {
   position: fixed;
-  inset: 0;
+  inset: var(--viewport-top, 0px) 0 var(--keyboard, 0px);
   background: rgb(60 45 40 / 0.28);
   z-index: 20;
   display: flex;
@@ -16,8 +16,14 @@
   border-radius: 22px 22px 0 0;
   padding: 8px 16px calc(var(--bottom) + 20px);
   animation: rise 0.2s ease-out;
+  transition: max-height 0.15s;
   -webkit-user-select: text;
   user-select: text;
+}
+
+/* With the keyboard up the sheet sits right on top of it, so the home-bar gap isn't needed. */
+.keyboard-open .sheet {
+  padding-bottom: 12px;
 }
 
 @keyframes fade {
