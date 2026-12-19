@@ -115,7 +115,7 @@ textarea {
   flex: 1;
   min-height: 38px;
   border-radius: 9px;
-  font: 400 19px/1 var(--label-font);
+  font: var(--label-weight) 16px/1 var(--label-font);
   color: var(--soft);
   transition:
     background 0.15s,
@@ -135,7 +135,7 @@ textarea {
   /* A soft wash of the accent, so buttons read as buttons without shouting. */
   background: color-mix(in srgb, var(--accent) 13%, var(--card));
   color: var(--accent);
-  font: 400 18px/1 var(--label-font);
+  font: var(--label-weight) 15px/1 var(--label-font);
 }
 
 .iconbtn {

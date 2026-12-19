@@ -22,7 +22,7 @@
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   text-align: center;
-  font: 400 16px var(--weekday-font);
+  font: var(--label-weight) 13px var(--weekday-font);
   color: var(--weekday-color);
   margin-bottom: 4px;
 }

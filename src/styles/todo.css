@@ -20,7 +20,7 @@
 
 .todo-text {
   flex: 1;
-  font: 400 20px/1.15 var(--label-font);
+  font: var(--label-weight) 17px/1.25 var(--label-font);
   overflow-wrap: anywhere;
 }
 
@@ -125,7 +125,7 @@
 
 .group-title {
   flex: 1;
-  font: 400 22px/1.1 var(--label-font);
+  font: 600 18px/1.2 var(--label-font);
 }
 
 .group-count {
