@@ -317,8 +317,20 @@
   border-radius: 14px 11px 15px 12px / 12px 15px 11px 14px;
 }
 
+.entries > li.event {
+  flex-wrap: wrap;
+}
+
 .entries > li.event .entry-text {
   color: var(--ink);
+}
+
+.entries > li.event.tinted {
+  border-color: color-mix(in srgb, var(--note-tint) 55%, transparent);
+}
+
+.entries > li.event.tinted .entry-text {
+  color: color-mix(in srgb, var(--note-tint) 80%, var(--ink));
 }
 
 .linkcal {

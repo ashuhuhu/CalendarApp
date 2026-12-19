@@ -118,6 +118,12 @@ export interface LinkedEvent {
   title: string
 }
 
+/** A colour picked for every occurrence of one linked-calendar event. Kept apart from `linkedEvents`, which each sync replaces. */
+export interface EventColor {
+  seriesId: string
+  color: string
+}
+
 export const db = new Dexie('scrapbook-calendar') as Dexie & {
   entries: EntityTable<Entry, 'id'>
   dayStyles: EntityTable<DayStyle, 'key'>
@@ -128,6 +134,7 @@ export const db = new Dexie('scrapbook-calendar') as Dexie & {
   todoGroups: EntityTable<TodoGroup, 'id'>
   todos: EntityTable<Todo, 'id'>
   linkedEvents: EntityTable<LinkedEvent, 'id'>
+  eventColors: EntityTable<EventColor, 'seriesId'>
 }
 
 db.version(1).stores({
@@ -161,3 +168,6 @@ db.version(2)
 
 // Version 3: events from a linked iCloud calendar.
 db.version(3).stores({ linkedEvents: 'id, date' })
+
+// Version 4: colours for linked-calendar events.
+db.version(4).stores({ eventColors: 'seriesId' })

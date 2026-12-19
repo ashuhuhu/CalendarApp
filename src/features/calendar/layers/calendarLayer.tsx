@@ -1,14 +1,16 @@
+import { useState } from 'react'
 import { useUI } from '../../../app/uiStore'
-import { useState, type CSSProperties } from 'react'
-import { addEntry, deleteEntry, entriesBetween, setEntryColor, useEntriesForDay } from '../../../data/entries'
-import type { DateKey, Entry } from '../../../data/db'
+import type { DateKey } from '../../../data/db'
+import { addEntry, entriesBetween, useEntriesForDay } from '../../../data/entries'
+import { eventColorMap, useEventColorMap } from '../../../data/eventColors'
 import { linkedEventsBetween, useLinkedEventsOn } from '../../../data/linkedEvents'
 import { todosDueBetween, useTodosDueOn } from '../../../data/todos'
-import { TodoItemView } from '../../todo/TodoItemView'
 import { ColorDots } from '../../../ui/ColorDots'
 import { QuickAdd } from '../../../ui/QuickAdd'
+import { seriesIdOf } from '../../linked-calendar/occurrences'
 import { lastNoteColor, NOTE_COLORS, rememberNoteColor } from '../../notes/noteColors'
-import { SwipeRow } from '../../../ui/SwipeRow'
+import { TodoItemView } from '../../todo/TodoItemView'
+import { EventCard, NoteCard } from '../DayCards'
 import type { CalendarLayer, CellLine, DaySummary } from './types'
 
 /** Notes for a day, plus events from the linked iPhone calendar (read-only) and to-do tasks dated that day. */
@@ -16,8 +18,9 @@ export const calendarLayer: CalendarLayer = {
   id: 'calendar',
   label: 'Calendar',
   async loadMonth(first, last) {
-    const [events, entries, todos] = await Promise.all([
+    const [events, eventColors, entries, todos] = await Promise.all([
       linkedEventsBetween(first, last),
+      eventColorMap(),
       entriesBetween(first, last),
       todosDueBetween(first, last),
     ])
@@ -27,7 +30,8 @@ export const calendarLayer: CalendarLayer = {
       day.lines.push(line)
       days.set(date, day)
     }
-    for (const ev of events) add(ev.date, { id: ev.id, text: ev.title, tone: 'event' })
+    for (const ev of events)
+      add(ev.date, { id: ev.id, text: ev.title, tone: 'event', color: eventColors.get(seriesIdOf(ev.id)) })
     for (const e of entries) add(e.date, { id: e.id, text: e.text, tone: 'memory', color: e.color })
     for (const t of todos) add(t.due!, { id: t.id, text: t.text, tone: t.done ? 'done' : 'plan' })
     return days
@@ -39,16 +43,14 @@ function EntriesEditor({ date }: { date: DateKey }) {
   const entries = useEntriesForDay(date)
   const todos = useTodosDueOn(date)
   const events = useLinkedEventsOn(date)
+  const eventColors = useEventColorMap()
   const [color, setColor] = useState(lastNoteColor)
   return (
     <div className="block">
       {(!!entries?.length || !!todos?.length || !!events?.length) && (
         <ul className="entries">
           {events?.map((ev) => (
-            <li key={ev.id} className="event">
-              <span className="time">{ev.time ?? 'All day'}</span>
-              <span className="entry-text">{ev.title}</span>
-            </li>
+            <EventCard key={ev.id} event={ev} color={eventColors?.get(seriesIdOf(ev.id))} />
           ))}
           {entries?.map((en) => (
             <NoteCard key={en.id} note={en} />
@@ -69,34 +71,5 @@ function EntriesEditor({ date }: { date: DateKey }) {
         }}
       />
     </div>
-  )
-}
-
-/** A saved note: tap it to recolour, swipe it to delete. */
-function NoteCard({ note }: { note: Entry }) {
-  const [recolouring, setRecolouring] = useState(false)
-  return (
-    <SwipeRow
-      className={'entry' + (note.color ? ' tinted' : '')}
-      style={note.color ? ({ '--note-tint': note.color } as CSSProperties) : undefined}
-      onDelete={() => deleteEntry(note.id)}
-    >
-      <button type="button" className="entry-text plain" onClick={() => setRecolouring((r) => !r)}>
-        {note.text}
-      </button>
-      {recolouring && (
-        <div className="entry-colors">
-          <ColorDots
-            colors={NOTE_COLORS}
-            value={note.color}
-            onChange={(c) => {
-              setEntryColor(note.id, c)
-              setRecolouring(false)
-            }}
-            label="Note colour"
-          />
-        </div>
-      )}
-    </SwipeRow>
   )
 }
