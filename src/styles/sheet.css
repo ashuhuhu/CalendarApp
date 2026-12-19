@@ -427,7 +427,13 @@ button.entry-text.plain {
   color: var(--accent);
 }
 
+.timing-field span {
+  flex: none;
+  min-width: 40px;
+}
+
 .timing-field input {
+  width: auto;
   min-height: 38px;
   padding: 0 10px;
   border-radius: 12px;
