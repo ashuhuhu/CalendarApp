@@ -1,5 +1,6 @@
 /*
  * Themes. Every colour and font the app uses is a token here.
+ * --label-font is the handwriting used for tabs, buttons and to-do text; --ui is for small print.
  * To add a theme: copy a block, change the values, and add it to THEMES in src/app/themes.ts.
  */
 
@@ -26,7 +27,8 @@
   --title-weight: 600;
   --title-size: 44px;
   --title-color: var(--accent);
-  --weekday-font: var(--ui);
+  --label-font: 'Patrick Hand', 'Chalkboard SE', cursive;
+  --weekday-font: var(--label-font);
   --weekday-color: var(--soft);
   --num-font: var(--ui);
   --hand: 'Caveat', 'Bradley Hand', cursive;
@@ -55,6 +57,7 @@
   --title-weight: 700;
   --title-size: 36px;
   --title-color: var(--frame);
+  --label-font: 'Patrick Hand', 'Chalkboard SE', cursive;
   --weekday-font: 'Gluten', 'Chalkboard SE', cursive;
   --weekday-color: var(--frame);
   --num-font: 'Patrick Hand', 'Chalkboard SE', cursive;
