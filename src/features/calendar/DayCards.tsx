@@ -6,18 +6,21 @@ import { ColorDots } from '../../ui/ColorDots'
 import { SwipeRow } from '../../ui/SwipeRow'
 import { seriesIdOf } from '../linked-calendar/occurrences'
 import { NOTE_COLORS } from '../notes/noteColors'
+import { spanLabel } from '../notes/noteTiming'
 
 /** The card style that carries a colour: a stripe and tinted text. */
 const tintStyle = (color: string | undefined) => (color ? ({ '--note-tint': color } as CSSProperties) : undefined)
 
 /** A saved note in the day sheet: tap it to recolour, swipe it to delete. */
 export function NoteCard({ note }: { note: Entry }) {
+  const span = spanLabel(note)
   return (
     <SwipeRow
       className={'entry' + (note.color ? ' tinted' : '')}
       style={tintStyle(note.color)}
       onDelete={() => deleteEntry(note.id)}
     >
+      {(note.time || span) && <span className="time">{note.time ?? span}</span>}
       <TapToRecolour color={note.color} onChange={(c) => setEntryColor(note.id, c)} label="Note colour">
         {note.text}
       </TapToRecolour>

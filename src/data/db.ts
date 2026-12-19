@@ -22,6 +22,10 @@ export interface Entry {
   createdAt: number
   /** A colour picked for the note; unset means the theme's note colour. */
   color?: string
+  /** Start time as HH:mm; unset for a note without a time. */
+  time?: string
+  /** For a note over several days, the last day (inclusive); unset for one day. */
+  endDate?: DateKey
 }
 
 /** A day's look on one layer. */
@@ -171,3 +175,6 @@ db.version(3).stores({ linkedEvents: 'id, date' })
 
 // Version 4: colours for linked-calendar events.
 db.version(4).stores({ eventColors: 'seriesId' })
+
+// Version 5: notes can span several days, so they can be found by their last day too.
+db.version(5).stores({ entries: 'id, date, endDate' })

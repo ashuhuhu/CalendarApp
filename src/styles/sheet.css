@@ -165,7 +165,7 @@
   font-size: 12px;
   font-weight: 700;
   color: var(--soft);
-  width: 38px;
+  min-width: 38px;
 }
 
 .kcal {
@@ -409,4 +409,26 @@ button.entry-text.plain {
   border: 0;
   padding: 0;
   text-align: left;
+}
+
+/* + Time and + More days under the colour dots; each becomes a small field when tapped. */
+.note-timing {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.timing-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: var(--label-weight) 15px var(--label-font);
+  color: var(--accent);
+}
+
+.timing-field input {
+  min-height: 38px;
+  padding: 0 10px;
+  border-radius: 12px;
 }

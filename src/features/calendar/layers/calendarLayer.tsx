@@ -9,6 +9,8 @@ import { ColorDots } from '../../../ui/ColorDots'
 import { QuickAdd } from '../../../ui/QuickAdd'
 import { seriesIdOf } from '../../linked-calendar/occurrences'
 import { lastNoteColor, NOTE_COLORS, rememberNoteColor } from '../../notes/noteColors'
+import { NoteTimingFields, type NoteTiming } from '../../notes/NoteTimingFields'
+import { byTimeThenAdded, daysCovered, tileText } from '../../notes/noteTiming'
 import { TodoItemView } from '../../todo/TodoItemView'
 import { EventCard, NoteCard } from '../DayCards'
 import type { CalendarLayer, CellLine, DaySummary } from './types'
@@ -32,7 +34,9 @@ export const calendarLayer: CalendarLayer = {
     }
     for (const ev of events)
       add(ev.date, { id: ev.id, text: ev.title, tone: 'event', color: eventColors.get(seriesIdOf(ev.id)) })
-    for (const e of entries) add(e.date, { id: e.id, text: e.text, tone: 'memory', color: e.color })
+    for (const e of [...entries].sort(byTimeThenAdded))
+      for (const day of daysCovered(e, first, last))
+        add(day, { id: e.id, text: tileText(e, day), tone: 'memory', color: e.color })
     for (const t of todos) add(t.due!, { id: t.id, text: t.text, tone: t.done ? 'done' : 'plan' })
     return days
   },
@@ -40,11 +44,12 @@ export const calendarLayer: CalendarLayer = {
 }
 
 function EntriesEditor({ date }: { date: DateKey }) {
-  const entries = useEntriesForDay(date)
+  const entries = useEntriesForDay(date)?.sort(byTimeThenAdded)
   const todos = useTodosDueOn(date)
   const events = useLinkedEventsOn(date)
   const eventColors = useEventColorMap()
   const [color, setColor] = useState(lastNoteColor)
+  const [timing, setTiming] = useState<NoteTiming>({})
   return (
     <div className="block">
       {(!!entries?.length || !!todos?.length || !!events?.length) && (
@@ -61,11 +66,12 @@ function EntriesEditor({ date }: { date: DateKey }) {
         </ul>
       )}
       <ColorDots colors={NOTE_COLORS} value={color} onChange={setColor} label="Colour for the new note" />
+      <NoteTimingFields date={date} value={timing} onChange={setTiming} />
       <QuickAdd
         id="entry-text"
         label="Note for this day"
         onAdd={(text) => {
-          addEntry(date, text, color)
+          addEntry({ date, text, color, ...timing })
           rememberNoteColor(color)
           useUI.getState().setOpenDay(null) // Straight back to the calendar, with the note in its square.
         }}
