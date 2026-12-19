@@ -1,23 +1,31 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { newId } from '../lib/id'
-import { db, type DateKey, type Entry } from './db'
+import { db, REPEAT_KINDS, type DateKey, type Entry, type NoteRepeat } from './db'
 
 /**
- * Notes on any day from `first` to `last`, including notes over several days that started earlier,
- * in the order they were added. A note over several days appears once.
+ * Notes that may show on a day from `first` to `last`, in the order they were added, each once: those starting
+ * in the range, those over several days that started earlier, and every repeating note that has started by `last`.
+ * Which days a repeating note actually lands on is worked out by the caller (see `noteDays`).
  */
 export async function entriesBetween(first: DateKey, last: DateKey): Promise<Entry[]> {
-  const [startingInside, startedBefore] = await Promise.all([
+  const found = await Promise.all([
     db.entries.where('date').between(first, last, true, true).toArray(),
     db.entries
       .where('endDate')
       .aboveOrEqual(first)
       .filter((e) => e.date < first)
       .toArray(),
+    db.entries
+      .where('repeat')
+      .anyOf(REPEAT_KINDS)
+      .filter((e) => e.date <= last)
+      .toArray(),
   ])
-  return [...startedBefore, ...startingInside].sort((a, b) => a.createdAt - b.createdAt)
+  const byId = new Map(found.flat().map((e) => [e.id, e]))
+  return [...byId.values()].sort((a, b) => a.createdAt - b.createdAt)
 }
 
+/** Candidates for one day; filter with `coversDay` to drop repeating notes that skip it. */
 export const useEntriesForDay = (date: DateKey) => useLiveQuery(() => entriesBetween(date, date), [date])
 
 export interface NewNote {
@@ -26,10 +34,11 @@ export interface NewNote {
   color?: string
   time?: string
   endDate?: DateKey
+  repeat?: NoteRepeat
 }
 
 /** New entries are plain notes; `kind` and `done` stay in the schema for entries saved by the first version. */
-export const addEntry = ({ date, text, color, time, endDate }: NewNote) =>
+export const addEntry = ({ date, text, color, time, endDate, repeat }: NewNote) =>
   db.entries.add({
     id: newId(),
     date,
@@ -40,6 +49,7 @@ export const addEntry = ({ date, text, color, time, endDate }: NewNote) =>
     color,
     time: time || undefined,
     endDate: endDate && endDate > date ? endDate : undefined,
+    repeat,
   })
 
 export const setEntryColor = (id: string, color: string | undefined) => db.entries.update(id, { color })

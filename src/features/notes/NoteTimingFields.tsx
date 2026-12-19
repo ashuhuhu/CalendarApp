@@ -1,13 +1,15 @@
 import { useState } from 'react'
-import type { DateKey } from '../../data/db'
+import { REPEAT_KINDS, type DateKey, type NoteRepeat } from '../../data/db'
+import { REPEAT_NAMES } from './noteTiming'
 
 export interface NoteTiming {
   time?: string
   endDate?: DateKey
+  repeat?: NoteRepeat
 }
 
 /**
- * Optional extras for a new note: a time, and a last day for a note over several days.
+ * Optional extras for a new note: a time, a last day for a note over several days, and how often it repeats.
  * Each starts as a small button so the sheet stays simple until one is wanted.
  */
 export function NoteTimingFields({
@@ -21,6 +23,7 @@ export function NoteTimingFields({
 }) {
   const [showTime, setShowTime] = useState(false)
   const [showEnd, setShowEnd] = useState(false)
+  const [showRepeat, setShowRepeat] = useState(false)
   return (
     <div className="note-timing">
       {showTime ? (
@@ -52,6 +55,27 @@ export function NoteTimingFields({
       ) : (
         <button type="button" className="chip" onClick={() => setShowEnd(true)}>
           + More days
+        </button>
+      )}
+      {showRepeat ? (
+        <label className="timing-field">
+          <span>Repeat</span>
+          <select
+            id="note-repeat"
+            value={value.repeat ?? ''}
+            onChange={(e) => onChange({ ...value, repeat: (e.target.value || undefined) as NoteRepeat | undefined })}
+          >
+            <option value="">Never</option>
+            {REPEAT_KINDS.map((r) => (
+              <option key={r} value={r}>
+                {REPEAT_NAMES[r].label}
+              </option>
+            ))}
+          </select>
+        </label>
+      ) : (
+        <button type="button" className="chip" onClick={() => setShowRepeat(true)}>
+          + Repeat
         </button>
       )}
     </div>

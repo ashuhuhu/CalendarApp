@@ -10,7 +10,7 @@ import { QuickAdd } from '../../../ui/QuickAdd'
 import { seriesIdOf } from '../../linked-calendar/occurrences'
 import { lastNoteColor, NOTE_COLORS, rememberNoteColor } from '../../notes/noteColors'
 import { NoteTimingFields, type NoteTiming } from '../../notes/NoteTimingFields'
-import { byTimeThenAdded, daysCovered, tileText } from '../../notes/noteTiming'
+import { byTimeThenAdded, coversDay, noteDays, tileText } from '../../notes/noteTiming'
 import { TodoItemView } from '../../todo/TodoItemView'
 import { EventCard, NoteCard } from '../DayCards'
 import type { CalendarLayer, CellLine, DaySummary } from './types'
@@ -35,8 +35,8 @@ export const calendarLayer: CalendarLayer = {
     for (const ev of events)
       add(ev.date, { id: ev.id, text: ev.title, tone: 'event', color: eventColors.get(seriesIdOf(ev.id)) })
     for (const e of [...entries].sort(byTimeThenAdded))
-      for (const day of daysCovered(e, first, last))
-        add(day, { id: e.id, text: tileText(e, day), tone: 'memory', color: e.color })
+      for (const day of noteDays(e, first, last))
+        add(day.date, { id: e.id, text: tileText(e, day), tone: 'memory', color: e.color })
     for (const t of todos) add(t.due!, { id: t.id, text: t.text, tone: t.done ? 'done' : 'plan' })
     return days
   },
@@ -44,7 +44,9 @@ export const calendarLayer: CalendarLayer = {
 }
 
 function EntriesEditor({ date }: { date: DateKey }) {
-  const entries = useEntriesForDay(date)?.sort(byTimeThenAdded)
+  const entries = useEntriesForDay(date)
+    ?.filter((e) => coversDay(e, date))
+    .sort(byTimeThenAdded)
   const todos = useTodosDueOn(date)
   const events = useLinkedEventsOn(date)
   const eventColors = useEventColorMap()
